@@ -187,7 +187,13 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // into a named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  await page.addInitScript((t) => {
+    try {
+      localStorage.setItem('theme', t);
+    } catch {
+      // Pyodide creates a sandboxed helper frame without same-origin storage.
+    }
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot tell
    * this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -822,4 +828,24 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await biasRun.click();
   await expect(bias.locator('.cand-table tbody tr')).toHaveCount(2);
   await scanAt('naive attack with a single corrupted dealer');
+
+  // Tier B adds one complete Challenge accessibility configuration. The
+  // existing narrow drive still scans Further reading and every original lab
+  // state without doubling the Python runtime matrix.
+  if (!theme.includes('@380px')) {
+    await page.locator('.challenge-callout a').click();
+    await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+    const solution = page.locator('#student-worked');
+    if ((await solution.getAttribute('open')) === null) await solution.locator('summary').click();
+    await page.locator('#student-load-worked').click();
+    await page.locator('#student-trials').fill('20');
+    await page.locator('#student-run').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 180_000 });
+    await scanAt('Challenge completed with measured mask evidence');
+
+    await page.locator('#student-code').fill('def predict(scenario) -> int:\n    return "wrong"\n');
+    await page.locator('#student-run').click();
+    await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 180_000 });
+    await scanAt('Challenge fail-closed return-type error');
+  }
 }

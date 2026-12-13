@@ -158,7 +158,7 @@
       <header class="cl-hero">
         <div class="cl-hero-main">
           <h1 class="cl-hero-title">DKG Gate</h1>
-          <p class="cl-hero-sub">Pedersen DKG · Gennaro et al. 1999</p>
+          <p class="cl-hero-sub">Joint-Feldman ceremony · GJKR bias model</p>
           <p class="cl-hero-desc">
             Runs a real dealerless key-generation ceremony — n parties Feldman-deal to each other, complaints throw out
             cheaters, and the sharings sum into one t-of-n key — then lets you cheat as a dealer and bias the key the
@@ -174,6 +174,8 @@
           </p>
         </aside>
       </header>
+
+      <aside class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
       <section class="card intro" aria-labelledby="intro-h">
         <h2 id="intro-h">What is distributed key generation?</h2>
@@ -223,9 +225,9 @@
       <section class="card" aria-labelledby="bias-h">
         <h2 id="bias-h">Exhibit 3 · Bias the key — the GJKR attack &amp; fix</h2>
         <p class="lede">
-          Pedersen's original DKG has a subtle flaw: a rushing adversary who controls k dealers sees every contribution
-          before deciding which of its own dealers to sacrifice — and that choice picks among 2ᵏ final keys. Run the
-          real attack, then flip on the fix.
+          The naive Joint-Feldman/Pedersen-style aggregation modeled here has a subtle flaw: a rushing adversary who
+          controls k dealers sees every contribution before deciding which of its own dealers to sacrifice — and that
+          choice picks among 2ᵏ final keys. Run the real subset-choice attack, then flip on the hiding fix.
         </p>
         <p class="note dim">
           Scope: this exhibit is a faithful <em>model</em> of the GJKR bias and its commit-then-reveal fix — real hiding
@@ -309,7 +311,13 @@
           </li>
         </ul>
       </section>
+
+      <section id="challenge" class="card challenge-shell" aria-label="Challenge">
+        <p class="challenge-loading">Open this section to load the Python Challenge.</p>
+      </section>
     </main>
+
+    <section id="lecture-reading" class="reading-section" aria-labelledby="lecture-reading-title"></section>
 
     <footer class="scripture-footer">
       <p>

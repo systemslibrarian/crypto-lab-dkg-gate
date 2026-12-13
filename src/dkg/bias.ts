@@ -46,7 +46,7 @@ export interface BiasResult {
   finalKey: GroupElement
   finalHex: string
   success: boolean
-  /** Fraction of the 2^k candidates that hit — the adversary's success odds in this run. */
+  /** Observed fraction of this run's 2^k correlated candidates that hit. */
   candidateHitRate: number
 }
 

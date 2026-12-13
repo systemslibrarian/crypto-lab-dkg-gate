@@ -1,6 +1,6 @@
 # DKG Gate
 
-**Pedersen DKG · Gennaro–Jarecki–Krawczyk–Rabin (GJKR), 1999**
+**Joint-Feldman teaching ceremony · Gennaro–Jarecki–Krawczyk–Rabin (GJKR) bias model**
 
 A dealerless distributed key generation you can run, break, and bias in the browser. `n` parties jointly produce one public key and a `t`-of-`n` secret sharing of the matching private key — with no trusted dealer, and with nobody ever holding the whole secret. Then you get to cheat as a dealer and watch the protocol catch you, and mount the specific attack GJKR wrote their paper to close.
 
@@ -25,6 +25,9 @@ Group arithmetic is **ristretto255** (RFC 9496) via [`@noble/curves`](https://gi
 1. **The ceremony (with break-it cheating)** — step Pedersen's DKG round by round for your choice of `n` and `t`: round 1 (every party deals), round 2 (everyone verifies against public commitments), complaints & reveals, the qualified set, and key assembly. The share-delivery matrix shows every dealt share; the assembly panel shows `PK` built as a live sum of contributions. Arm one dealer to send a corrupted share and watch the victim raise a public **complaint**: the dealer either **doubles down** (its reveal fails the same public check → disqualified, entire contribution discarded) or **backs down** (reveals the correct share → stays qualified, victim adopts it). With `t = n`, one disqualification drops `QUAL` below `t` and the ceremony **aborts with no key** — fail closed.
 2. **Prove the threshold** — pick any subset of the real final shares, Lagrange-reconstruct, and **compare `reconstructed·G` against the ceremony's `PK` byte for byte.** `t` shares regenerate the key; `t−1` land on a wrong secret — shown, not asserted.
 3. **Bias the key — the GJKR attack & fix** — run the real rushing-adversary attack against naive commitments: all `2ᵏ` candidate keys are enumerated as genuine subset sums, and the adversary steers the final key to a target. Flip on the GJKR hiding commitments and the same lever produces only blind `1/16` luck. A ×20 batch counts the empirical success rate against theory.
+4. **Challenge** — write Python that returns a qualification bitmask. In the naive view the program sees all sixteen real subset-sum keys; in the hiding view it sees only Pedersen commitments. Each run measures the selected key’s target-nibble success with a Wilson interval.
+
+The visible **Further reading** section follows the Challenge and stays outside `<main>`. Its exhibit labels, citations, catalog identifiers, DOI or official-source links, and “what to look for” notes render from the same typed data module used by the Challenge cards.
 
 **A note on scope.** The runnable ceremony (Exhibit 1) is **a synchronous Joint-Feldman-style ceremony** — every party deals a Feldman VSS and the sharings sum into one key, with public complaints and fail-closed qualification. Exhibit 3 then **models the specific attack GJKR (1999) closes and its fix**: it uses real hiding Pedersen commitments and real subset-sum key math to show why a rushing adversary can bias the naive key and why commit-then-reveal removes the information to aim with. It is a faithful model of the bias and the fix, **not** a second full commit-then-reveal ceremony with a separate Feldman-extraction phase — the insight is the teaching target, and it is exact.
 
@@ -62,6 +65,18 @@ Two different numbers govern the claims: `t` is the **reconstruction threshold**
 
 DKG underpins production threshold systems: FROST and GG20 threshold signatures (custody, multi-party wallets), distributed validator keys in proof-of-stake, DKG-based randomness beacons (e.g. drand-style), and MPC key-management services. The Pedersen/GJKR line is the classical synchronous, honest-majority foundation those build on.
 
+## Primary Sources
+
+- **Exhibit 3: bias and hiding, Challenge: visible subset keys, Challenge: hiding commitments.** Karim Baghery and Hossein Moghaddas, “Fully Secure DKG Protocols for Discrete Logarithm Revisited,” IACR Cryptology ePrint Archive, Report 2026/042, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/042) — Exhibit 3: bias and hiding: The introduction revisits the GJKR bias in robust discrete-log DKG and separates statistically uniform output from more efficient protocol variants. Challenge: visible subset keys: The revised analysis motivates measuring the visible subset-choice lever without treating the candidate suffixes as independent samples. Challenge: hiding commitments: The statistically unbiased GJKR goal explains why hiding the contributions before qualification removes information used to aim the mask. (Catalog CL5039; Crossref checked 2026-12-13.)
+- **Exhibit 1: synchronous ceremony.** Aniket Kate, Yizhou Huang and Ian Goldberg, “Distributed Key Generation in the Wild,” IACR Cryptology ePrint Archive, Report 2012/377, 2012. [Official source (no DOI)](https://eprint.iacr.org/2012/377) — Exhibit 1: synchronous ceremony: The system model and protocol discussion show why an Internet deployment needs agreement and network assumptions absent from this one-tab synchronous ceremony. (Catalog EP2012-0377; Crossref checked 2026-12-13.)
+- **Security-model boundaries.** Douglas Wikström, “Universally Composable DKG with Linear Number of Exponentiations,” Lecture Notes in Computer Science, 2005, pp. 263–277. [doi:10.1007/978-3-540-30598-9_19](https://doi.org/10.1007/978-3-540-30598-9_19) — Security-model boundaries: The construction and proof make the ideal functionality and composition model explicit rather than deriving universal composability from a classroom transcript. (Catalog EP2004-0124; Crossref checked 2026-12-13.)
+- **Security-model boundaries.** Hanwen Feng, Yuan Lu, Tiancheng Mai and Qiang Tang, “Circular Dragon: Optimal Adaptively Secure Distributed Randomness/Key Generation and Parallel Broadcast,” IACR Cryptology ePrint Archive, Report 2026/2534, 2026. [Official source (no DOI)](https://eprint.iacr.org/2026/2534) — Security-model boundaries: The abstract and introduction state a strongly adaptive model with resilience, setup and network conditions beyond this lab’s static adversary. (Catalog CL5901; Crossref checked 2026-12-13.)
+- **Security-model boundaries.** Linghe Yang, Jian Liu, Jingyi Cui, Guangquan Xu, Zhongshan Li, Lei Zhang, Mingzi Zuo and Kaitai Liang, “Robust and Scalable Lattice-Based Distributed Key Generation for Asynchronous Networks,” IACR Cryptology ePrint Archive, Report 2025/1946, 2025. [Official source (no DOI)](https://eprint.iacr.org/2025/1946) — Security-model boundaries: The asynchronous lattice construction uses a different key family, agreement layer and post-quantum assumption set from this Ristretto lesson. (Catalog CL6670; Crossref checked 2026-12-13.)
+
+## Python Kit
+
+Download `dkg-gate-python-kit.zip` from the Challenge panel, unzip it, and run `python run_game.py solutions/choose_mask.py --mode naive --trials 40`. The dependency-free kit includes the oracle, starter, solution, helpers, tests, and a pinned pool of scenarios generated by the lab’s RFC 9496-tested Ristretto implementation. The browser remains authoritative and samples fresh group scalars on every trial; the kit mirrors the public view, returned mask, sampling target, and exact checker over its fixture pool.
+
 ## How to Run Locally
 
 ```bash
@@ -70,6 +85,8 @@ npm run dev        # serve at the Vite dev URL
 npm test           # Vitest unit tests + spec KATs
 npm run build      # typecheck (tsc --noEmit) + production build
 npm run test:a11y  # axe-core WCAG gate on the production build (needs: npx playwright install chromium)
+npm run test:python
+npm run test:challenge-mutation
 ```
 
 ## Related Demos
@@ -82,10 +99,11 @@ npm run test:a11y  # axe-core WCAG gate on the production build (needs: npx play
 
 ## Build & Verify
 
-- **96 unit tests** (Vitest), colocated as `src/dkg/*.test.ts`, run in CI before every deploy.
+- **104 unit tests** (Vitest), colocated under `src/**/*.test.ts`, plus five standard-library Python-kit tests. The Challenge tests reproduce its pinned Ristretto fixture, derive visible-mode success from authoritative candidate suffixes, prove the hidden fixed-mask baseline exactly across every target nibble, and reject malformed masks and repeated view calls.
 - **52 spec KATs** from **RFC 9496** (ristretto255): 16 generator multiples, 29 rejected invalid encodings, 7 one-way-map vectors — in `src/dkg/rfc9496.test.ts`. The scalar field constant `L` is pinned to the library's group order in `src/dkg/field.test.ts`.
 - Correctness suites prove: every honest share verifies and every bad one is rejected (`feldman.test.ts`, `pedersen.test.ts`); any `t` final shares reconstruct `PK` while `t−1` do not (`dkg.test.ts`); a doubling-down cheater is disqualified and a backing-down one is absorbed; `|QUAL| < t` aborts fail-closed; and the rushing-adversary bias is real against naive commitments and neutralized under the GJKR fix (`bias.test.ts`).
-- **Accessibility gate:** `@axe-core/playwright` scans the production build for zero WCAG 2.1 A/AA violations in **both** themes, driving every exhibit into its post-interaction state first. The GitHub Pages deploy is blocked on any regression.
+- **13 browser tests:** the original exhibit/reflow suite plus the Python runtime, both Challenge views, result lifecycle, timeout and load recovery, source-only sharing, and visible Further reading. The accessibility gate scans the production build for zero WCAG 2.1 A/AA violations in the lab’s configured dark theme at desktop and narrow widths; the Tier B Challenge’s completed and fail-closed states are included in one complete configuration.
+- **Mutation gate:** the Tier B Challenge mutation inverts its authoritative final-nibble win check, requires the production artifact hash to move and the named owner test to fail, then restores the source and original hash exactly.
 
 ## Performance
 

@@ -11,11 +11,15 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:a11y": "playwright test"
+    "test:a11y": "playwright test",
+    "test:python": "python3 -m unittest discover -s python/tests -v",
+    "test:challenge-mutation": "node scripts/challenge-mutations.mjs",
+    "derive:challenge-fixture": "node scripts/derive-challenge-fixture.mjs"
   },
   "dependencies": {
     "@noble/curves": "^2.5.0",
-    "@noble/hashes": "^2.3.0"
+    "@noble/hashes": "^2.3.0",
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

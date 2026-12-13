@@ -119,7 +119,7 @@ export function mountBias(root: HTMLElement): void {
         const p = el('p', { class: 'banner banner-warn' })
         p.append(
           mark('warn', ''),
-          ` No candidate ended in “${r.targetNibble}” this time (${(100 * (1 - Math.pow(15 / 16, r.candidates.length))).toFixed(0)}% odds with ${r.candidates.length} candidates). Run it again — a real adversary would, or would target the property it actually needs.`,
+          ` No candidate ended in “${r.targetNibble}” this time (independence heuristic ≈ ${(100 * (1 - Math.pow(15 / 16, r.candidates.length))).toFixed(0)}% with ${r.candidates.length} correlated candidates). Run it again — a real adversary would, or would target the property it actually needs.`,
         )
         status.replaceChildren(p)
       }
