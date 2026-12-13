@@ -1,0 +1,15 @@
+{
+  "name": "authoritative final-nibble win check inverted",
+  "sourceFile": "src/challenge/bias-prediction.ts",
+  "owningTest": "accepts only integer masks in range and judges the selected authoritative key",
+  "baselineHash": "4fa356f24fca38955e0a052506f2b2d6d6411497ecdbd04e86c92d9e2f727ec7",
+  "mutantHash": "93196967d37f2b66b695f8a4abcb4bf78cf6fa856f856ca6acef79060d1a2b71",
+  "sourceDiffNonEmpty": true,
+  "artifactHashMoved": true,
+  "owningTestFailed": true,
+  "failureExcerpt": [
+    " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > accepts only integer masks in range and judges the selected authoritative key",
+    "AssertionError: expected true to be false // Object.is equality"
+  ],
+  "restoredGreen": true
+}
