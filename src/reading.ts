@@ -69,7 +69,7 @@ export const READING_DATA = {
       },
       {
         paper: 'lattice',
-        why: 'The asynchronous lattice construction uses a different key family, agreement layer and post-quantum assumption set from this Ristretto lesson.',
+        why: 'The asynchronous lattice construction uses a different key family, agreement layer and post-quantum assumption set from this Ristretto lesson. Quantum computers already exist. Post-quantum designs aim to stay secure even if future machines can compromise deployed elliptic-curve systems.',
       },
     ],
     'challenge-naive': [
