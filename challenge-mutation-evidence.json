@@ -1,15 +1,219 @@
 {
-  "name": "authoritative final-nibble win check inverted",
   "sourceFile": "src/challenge/bias-prediction.ts",
-  "owningTest": "accepts only integer masks in range and judges the selected authoritative key",
-  "baselineHash": "4fa356f24fca38955e0a052506f2b2d6d6411497ecdbd04e86c92d9e2f727ec7",
-  "mutantHash": "93196967d37f2b66b695f8a4abcb4bf78cf6fa856f856ca6acef79060d1a2b71",
-  "sourceDiffNonEmpty": true,
-  "artifactHashMoved": true,
-  "owningTestFailed": true,
-  "failureExcerpt": [
-    " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > accepts only integer masks in range and judges the selected authoritative key",
-    "AssertionError: expected true to be false // Object.is equality"
-  ],
-  "restoredGreen": true
+  "sourceSha256": "ff55584c15529db3106edd9c1e381afb034fca311e23a7537342757e187c2516",
+  "baselineHash": "8a5ec9fb0d8f2356d51b35df7e88304d9547eb3f9dddb311dcac7627dfba241d",
+  "allKilled": true,
+  "restoredGreen": true,
+  "mutations": [
+    {
+      "name": "authoritative final-nibble win check inverted",
+      "owningTest": "accepts only integer masks in range and judges the selected authoritative key",
+      "mutantHash": "a30b93c7f3d1859862a7650675f497102378709d7c3e4b63635702fbef8107e0",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > accepts only integer masks in range and judges the selected authoritative key",
+        "AssertionError: expected true to be false // Object.is equality"
+      ]
+    },
+    {
+      "name": "judges the key of mask 0 instead of the returned mask",
+      "owningTest": "judges every mask by its own key and records the result",
+      "mutantHash": "40d3fc7a0500296bfbe03c6ccdae51a7de01b6b55c60db789006fba1f0d03040",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > judges every mask by its own key and records the result",
+        "AssertionError: expected 'The final public key for mask 1 ends …' to be 'The final public key for mask 1 ends …' // Object.is equality"
+      ]
+    },
+    {
+      "name": "a fractional mask is accepted",
+      "owningTest": "refuses wrong masks with the exact words",
+      "mutantHash": "b862ac4f2082929f4588445be863728b864af002bb715d0aac0c5a4f2c62a02c",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > refuses wrong masks with the exact words",
+        "AssertionError: expected [Function] to throw an error"
+      ]
+    },
+    {
+      "name": "mask -1 is accepted",
+      "owningTest": "refuses wrong masks with the exact words",
+      "mutantHash": "30e06b74a9886d369013f2efd3aa138e32d312a6c444a27964448c0f16ffffb6",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > refuses wrong masks with the exact words",
+        "AssertionError: expected [Function] to throw an error"
+      ]
+    },
+    {
+      "name": "mask 16 is accepted",
+      "owningTest": "refuses wrong masks with the exact words",
+      "mutantHash": "59f243c2fad51dd16375c88862aeb08f46a53ef9372a323191fb89979afebbdc",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > refuses wrong masks with the exact words",
+        "AssertionError: expected [Function] to throw an error"
+      ]
+    },
+    {
+      "name": "a second view call is allowed",
+      "owningTest": "takes only view(None), only once, and ends the game at the first broken rule",
+      "mutantHash": "4f1b14481d90dba50a3c7035d44456940ca99bf1c26e873a647ff27d5bfa6ce4",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > takes only view(None), only once, and ends the game at the first broken rule",
+        "AssertionError: promise resolved \"{ mode: 'gjkr', …(4) }\" instead of rejecting"
+      ]
+    },
+    {
+      "name": "view accepts an argument other than None",
+      "owningTest": "takes only view(None), only once, and ends the game at the first broken rule",
+      "mutantHash": "ded52e5cfbde26d8fb3f16967e11437d326de4f90672c840dc083c5392f4ad13",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > takes only view(None), only once, and ends the game at the first broken rule",
+        "AssertionError: promise resolved \"{ mode: 'naive', …(4) }\" instead of rejecting"
+      ]
+    },
+    {
+      "name": "the target nibble takes only eight values",
+      "owningTest": "draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
+      "mutantHash": "5a61c708a34175e967456d988f14d7435e07b0719913d9262523212037a952f3",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
+        "AssertionError: expected '01234567' to be '0123456789abcdef' // Object.is equality"
+      ]
+    },
+    {
+      "name": "the target nibble comes from Math.random",
+      "owningTest": "draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
+      "mutantHash": "ed6dd998c30223f7b94b9bbd1ca4b7ee8772e00cc793816bf2768d0d2ac925f5",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
+        "AssertionError: expected \"getRandomValues\" to be called 1600 times, but got 0 times"
+      ]
+    },
+    {
+      "name": "every page game uses the same scalars",
+      "owningTest": "draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
+      "mutantHash": "063c19d70b06d2fe6e51390adc137fc51bae61dbd85d67b9dbb77c7cf92012f3",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
+        "AssertionError: expected 5 to be 32 // Object.is equality"
+      ]
+    },
+    {
+      "name": "the platform target is not checked",
+      "owningTest": "draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
+      "mutantHash": "7b81c5877b6dac3f97c9cdce5566bc570c782011e94320d23bfa8917f1a2b76d",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
+        "AssertionError: expected [Function] to throw error matching /invalid target nibble/ but got 'target must be one hex nibble'"
+      ]
+    },
+    {
+      "name": "the hiding view also shows the candidate keys",
+      "owningTest": "shows the mode, the target, the dealer count and only the selected view",
+      "mutantHash": "9fd7db5b0673e739d401a64228fa8e831f1c2c7b349d9617de41dbf5ef619e0f",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
+        "AssertionError: expected { mode: 'gjkr', …(4) } to deeply equal { mode: 'gjkr', …(4) }"
+      ]
+    },
+    {
+      "name": "the commitments go to the wrong view",
+      "owningTest": "shows the mode, the target, the dealer count and only the selected view",
+      "mutantHash": "4afced9cb92161929eaec4770eb00762f92c145a8248c9b125aa501007c6cbaa",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
+        "AssertionError: expected { mode: 'naive', …(4) } to deeply equal { mode: 'naive', …(4) }"
+      ]
+    },
+    {
+      "name": "the view shows a fixed target nibble",
+      "owningTest": "shows the mode, the target, the dealer count and only the selected view",
+      "mutantHash": "9890f2dab391cf283d8f653ad4a144f2b1c833241f4c2872d8fc9ca310bf9bfe",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
+        "AssertionError: expected { mode: 'naive', …(4) } to deeply equal { mode: 'naive', …(4) }"
+      ]
+    },
+    {
+      "name": "the view shows the wrong number of corrupted dealers",
+      "owningTest": "shows the mode, the target, the dealer count and only the selected view",
+      "mutantHash": "d4689930add81e358bc593aacd3648f61f5d4b040fd11e94b1ecb05f50f175d2",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
+        "AssertionError: expected { mode: 'naive', …(4) } to deeply equal { mode: 'naive', …(4) }"
+      ]
+    },
+    {
+      "name": "the view shows the wrong mode",
+      "owningTest": "shows the mode, the target, the dealer count and only the selected view",
+      "mutantHash": "5ce9afa0471b9a31bc39227ae682bb98031976a64b31cb09b9177841f32a5ea9",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
+        "AssertionError: expected { mode: 'naive', …(4) } to deeply equal { mode: 'gjkr', …(4) }"
+      ]
+    },
+    {
+      "name": "three corrupted dealers instead of four",
+      "owningTest": "shows the student the same sentences as the Python kit",
+      "mutantHash": "db6a2345c953f84aa2da93fbf59673173736ab156b1ea5f9aee3774039f6f8ff",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the student the same sentences as the Python kit",
+        "AssertionError: expected 8 to be 16 // Object.is equality"
+      ]
+    },
+    {
+      "name": "a refusal says something else than the kit",
+      "owningTest": "shows the student the same sentences as the Python kit",
+      "mutantHash": "8105f30449d94e0fdeb36052e97b4dd356635552360e83790ca105fbec9f3ae5",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the student the same sentences as the Python kit",
+        "AssertionError: expected 'predict(scenario) must return a mask …' to be 'predict(scenario) must return a mask …' // Object.is equality"
+      ]
+    },
+    {
+      "name": "the result title does not follow the result",
+      "owningTest": "judges every mask by its own key and records the result",
+      "mutantHash": "6f2d2d79a47844c9f029981d1be14995480e0bcfacf0e34dac0b32005ff825eb",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > judges every mask by its own key and records the result",
+        "AssertionError: expected 'Your mask hits the target nibble' to be 'Your mask misses the target nibble' // Object.is equality"
+      ]
+    },
+    {
+      "name": "the result line shows the target as the key digit",
+      "owningTest": "judges every mask by its own key and records the result",
+      "mutantHash": "657fe804392870fd2e6795dfd5cae3aa8783ec1f2be8ef921e2f5c6a2e539b64",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > judges every mask by its own key and records the result",
+        "AssertionError: expected 'The final public key for mask 0 ends …' to be 'The final public key for mask 0 ends …' // Object.is equality"
+      ]
+    },
+    {
+      "name": "the record shows the target as the key digit",
+      "owningTest": "judges every mask by its own key and records the result",
+      "mutantHash": "34a8b9f6c8b82a809454c0f2ba4dc84a9f2b23ba51275d7646fa286aa27d5312",
+      "caught": true,
+      "failureExcerpt": [
+        " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > judges every mask by its own key and records the result",
+        "AssertionError: expected { mode: 'gjkr', …(3) } to deeply equal { mode: 'gjkr', …(3) }"
+      ]
+    }
+  ]
 }

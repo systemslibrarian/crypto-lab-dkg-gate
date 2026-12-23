@@ -172,6 +172,28 @@ body {
   --text-muted: #aebed2;
 }
 
+/* The page draws inline code as a chip (#app code). Inside the Challenge, code
+   blocks and the values of the game record are plain text instead. */
+#challenge pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+
+#challenge .student-query code {
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 0;
+}
+
+/* Keep ->, <= and == as the characters a student types. */
+#challenge,
+#challenge :is(#student-code, input, select, pre, code) {
+  font-variant-ligatures: none;
+}
+
 .reading-section {
   width: min(68rem, calc(100% - 2rem));
   margin: 0 auto 2rem;

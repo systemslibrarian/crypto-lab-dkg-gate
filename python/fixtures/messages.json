@@ -1,0 +1,16 @@
+{
+  "source": "The sentences the page's game shows a student. src/challenge/bias-prediction.test.ts checks the page against this file and python/tests/test_kit.py checks the kit against it.",
+  "notInteger": "predict(scenario) must return an integer mask from 0 to 15, not text, bytes, a list or True/False.",
+  "range": "predict(scenario) must return a mask from 0 to 15.",
+  "viewArgument": "Call scenario.view(None). The view method takes one argument, and it must be None.",
+  "viewLimit": "Call scenario.view(None) only once in a game. A second call ends the game as an error.",
+  "ended": "This game has ended. Start a fresh game.",
+  "hitTitle": "Your mask hits the target nibble",
+  "missTitle": "Your mask misses the target nibble",
+  "detailExample": {
+    "mask": 5,
+    "lastNibble": "c",
+    "targetNibble": "3",
+    "text": "The final public key for mask 5 ends in \"c\". The target nibble was \"3\"."
+  }
+}

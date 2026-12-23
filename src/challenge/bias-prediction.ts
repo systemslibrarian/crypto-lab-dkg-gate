@@ -14,12 +14,28 @@ const CORRUPTED_DEALERS = 4
 const MASK_LIMIT = 1 << CORRUPTED_DEALERS
 const HEX_NIBBLES = '0123456789abcdef'
 
+/** Every sentence the game shows a student. The Python kit uses the same words (python/fixtures/messages.json). */
+export const BIAS_MESSAGES = {
+  notInteger: 'predict(scenario) must return an integer mask from 0 to 15, not text, bytes, a list or True/False.',
+  range: 'predict(scenario) must return a mask from 0 to 15.',
+  viewArgument: 'Call scenario.view(None). The view method takes one argument, and it must be None.',
+  viewLimit: 'Call scenario.view(None) only once in a game. A second call ends the game as an error.',
+  hitTitle: 'Your mask hits the target nibble',
+  missTitle: 'Your mask misses the target nibble',
+} as const
+
+/** The result line for one finished game: which mask, which last hex digit, which target. */
+export function biasDetail(mask: number, lastNibble: string, targetNibble: string): string {
+  return `The final public key for mask ${mask} ends in "${lastNibble}". The target nibble was "${targetNibble}".`
+}
+
 export interface BiasChallengePlatform {
   targetNibble(): string
   rng: Rng
 }
 
-const webPlatform: BiasChallengePlatform = {
+/** The page's own platform: a fresh target from crypto.getRandomValues and fresh scalars from the lab's crypto RNG. */
+export const webPlatform: BiasChallengePlatform = {
   targetNibble(): string {
     const index = crypto.getRandomValues(new Uint8Array(1))[0]! & 0x0f
     return HEX_NIBBLES[index]!
@@ -29,10 +45,10 @@ const webPlatform: BiasChallengePlatform = {
 
 function parseMask(raw: unknown): number {
   if (typeof raw !== 'number' || !Number.isInteger(raw)) {
-    throw new TypeError('predict(scenario) must return an integer bitmask, not text, bytes, a list or a boolean.')
+    throw new TypeError(BIAS_MESSAGES.notInteger)
   }
   if (raw < 0 || raw >= MASK_LIMIT) {
-    throw new RangeError(`predict(scenario) must return a bitmask from 0 through ${MASK_LIMIT - 1}.`)
+    throw new RangeError(BIAS_MESSAGES.range)
   }
   return raw
 }
@@ -60,15 +76,20 @@ export function createBiasPredictionGame(
     throw new Error('The bias-game platform returned an invalid target nibble.')
   }
   const result = runBiasAttack(HONEST_DEALERS, CORRUPTED_DEALERS, targetNibble, mode, platform.rng)
+  let views = 0
 
   return createBudgetedGame({
     budget: 0,
-    publicLimit: 1,
+    // The game counts view calls itself, to say the rule in its own words; the
+    // shared limit is one higher so that it never answers first.
+    publicLimit: 2,
     methods: {
       view: {
         counted: false,
         run(argument): WireValue {
-          if (argument !== null) throw new TypeError('Call view(None).')
+          views += 1
+          if (views > 1) throw new Error(BIAS_MESSAGES.viewLimit)
+          if (argument !== null) throw new TypeError(BIAS_MESSAGES.viewArgument)
           return publicView(result)
         },
       },
@@ -79,10 +100,8 @@ export function createBiasPredictionGame(
       const won = selected.hit
       return {
         won,
-        title: won ? 'Selected mask hits the target nibble' : 'Selected mask misses the target nibble',
-        detail: won
-          ? 'The authoritative subset sum for this mask ends in the public target nibble.'
-          : 'The authoritative subset sum for this mask ends in a different nibble.',
+        title: won ? BIAS_MESSAGES.hitTitle : BIAS_MESSAGES.missTitle,
+        detail: biasDetail(mask, selected.hex.slice(-1), targetNibble),
         record: {
           mode,
           selected_mask: mask,

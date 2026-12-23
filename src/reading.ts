@@ -75,13 +75,13 @@ export const READING_DATA = {
     'challenge-naive': [
       {
         paper: 'revisited',
-        why: 'The revised analysis motivates measuring the visible subset-choice lever without treating the candidate suffixes as independent samples.',
+        why: 'The abstract restates the GJKR result that this exercise measures: in the Pedersen robust DKG, an adversary can bias the distribution of the final public key.',
       },
     ],
     'challenge-gjkr': [
       {
         paper: 'revisited',
-        why: 'The statistically unbiased GJKR goal explains why hiding the contributions before qualification removes information used to aim the mask.',
+        why: 'The abstract describes the GJKR variant as fully secure and statistically unbiased: its final public key is statistically uniform, which is why no mask does better than chance here.',
       },
     ],
   },

@@ -10,9 +10,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "vitest run && npm run -s test:python",
     "test:a11y": "playwright test",
-    "test:python": "python3 -m unittest discover -s python/tests -v",
+    "test:python": "python3 -B -m unittest discover -s python/tests",
     "test:challenge-mutation": "node scripts/challenge-mutations.mjs",
     "derive:challenge-fixture": "node scripts/derive-challenge-fixture.mjs"
   },

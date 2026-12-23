@@ -61,13 +61,13 @@ test.describe('Python Challenge', () => {
     const naiveWins = await runBatch(page, 64)
     expect(naiveWins).toBeGreaterThanOrEqual(20)
     expect(naiveWins).toBeLessThanOrEqual(60)
-    await expect(page.locator('#student-stat-explanation')).toContainText('independence heuristic')
+    await expect(page.locator('#student-stat-explanation')).toContainText('use it as a guide, not as an exact value')
     await page.locator('#student-exercise').selectOption('challenge-gjkr')
     const hiddenWins = await runBatch(page, 64)
     expect(hiddenWins).toBeGreaterThanOrEqual(0)
     expect(hiddenWins).toBeLessThanOrEqual(12)
     expect(naiveWins).toBeGreaterThan(hiddenWins)
-    await expect(page.locator('#student-stat-explanation')).toContainText('exact probability one in sixteen')
+    await expect(page.locator('#student-stat-explanation')).toContainText('exactly 1 in 16')
   })
 
   test('edits retire results, no-op events preserve them, reruns are fresh, and duplicate submissions are ignored', async ({ page }) => {
@@ -94,7 +94,10 @@ test.describe('Python Challenge', () => {
   test('fail-closed errors identify wrong types, exceptions, timeout and oversized sharing', async ({ page }) => {
     await enter(page)
     for (const [source, message] of [
-      ['def predict(scenario) -> int:\n    return "15"\n', 'integer bitmask'],
+      ['def predict(scenario) -> int:\n    return "15"\n', 'must return an integer mask from 0 to 15, not text'],
+      ['def predict(scenario) -> int:\n    scenario.view(None)\n    return 16\n', 'must return a mask from 0 to 15.'],
+      ['def predict(scenario) -> int:\n    try:\n        scenario.view(0)\n    except Exception:\n        pass\n    return 15\n', 'The view method takes one argument, and it must be None.'],
+      ['def predict(scenario) -> int:\n    scenario.view(None)\n    try:\n        scenario.view(None)\n    except Exception:\n        pass\n    return 15\n', 'only once in a game'],
       ["def predict(scenario) -> int:\n    raise ValueError('student boom')\n", 'student boom'],
     ] as const) {
       await page.locator('#student-code').fill(source)
