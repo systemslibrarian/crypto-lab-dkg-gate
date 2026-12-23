@@ -1,0 +1,20 @@
+{
+  "checkedUtc": "2026-12-13",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citation and the 13 December 2026 check already recorded in this repository; no new lookup was made. The other four entries are IACR Cryptology ePrint Archive reports, cited by their official archive pages without a DOI.",
+  "records": [
+    {
+      "doi": "10.1007/978-3-540-30598-9_19",
+      "title": "Universally Composable DKG with Linear Number of Exponentiations",
+      "authors": [
+        "Douglas Wikström"
+      ],
+      "year": 2005,
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "263-277",
+      "catalogId": "EP2004-0124",
+      "citation": "Douglas Wikström, “Universally Composable DKG with Linear Number of Exponentiations,” Lecture Notes in Computer Science, 2005, pp. 263–277.",
+      "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
+      "checkedUtc": "2026-12-13"
+    }
+  ]
+}

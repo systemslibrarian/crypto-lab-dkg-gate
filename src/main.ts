@@ -2,7 +2,7 @@ import './styles.css'
 import { mountCeremony } from './ui/ceremony.ts'
 import { mountThreshold } from './ui/threshold.ts'
 import { mountBias } from './ui/bias.ts'
-import { readingSectionMarkup } from './reading.ts'
+import { trackExhibitStrip } from './ui/strip.ts'
 
 const need = (id: string): HTMLElement => {
   const node = document.getElementById(id)
@@ -14,7 +14,7 @@ const threshold = mountThreshold(need('exhibit-threshold'))
 mountCeremony(need('exhibit-ceremony'), (t) => threshold.setTranscript(t))
 mountBias(need('exhibit-bias'))
 
-need('lecture-reading').innerHTML = readingSectionMarkup()
+trackExhibitStrip()
 
 const challenge = need('challenge')
 const challengeCallout = document.querySelector<HTMLAnchorElement>('.challenge-callout a')
@@ -33,6 +33,12 @@ function mountChallenge(): Promise<void> {
 function routeChallenge(): void {
   if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
     history.replaceState(null, '', '#challenge')
+  }
+  // The Further reading section's old address, kept for shared links.
+  if (location.hash === '#lecture-reading') history.replaceState(null, '', '#further-reading')
+  // Mount first: the Challenge sits just above and would push the section away.
+  if (location.hash === '#further-reading') {
+    void mountChallenge().then(() => need('further-reading').scrollIntoView({ block: 'start' }))
   }
   if (location.hash === '#challenge' || location.hash.startsWith('#share=')) {
     void mountChallenge().then(() => challenge.scrollIntoView({ block: 'start' }))

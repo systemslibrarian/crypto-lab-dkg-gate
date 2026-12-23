@@ -1,0 +1,7 @@
+[
+  { "id": "vss-gate", "title": "VSS Gate" },
+  { "id": "frost-threshold", "title": "FROST Threshold" },
+  { "id": "threshold-decrypt", "title": "Threshold Decrypt" },
+  { "id": "reshare-circle", "title": "Reshare Circle" },
+  { "id": "gg20-wallet", "title": "GG20 Wallet" }
+]

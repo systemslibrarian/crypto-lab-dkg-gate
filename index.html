@@ -154,6 +154,8 @@
     else dedupeBanner();
   })();
 </script>
+    <!-- One content column: main, Further reading, Related demos and the footer share its edges. -->
+    <div class="lab-column">
     <main id="app">
       <header class="cl-hero">
         <div class="cl-hero-main">
@@ -177,6 +179,15 @@
 
       <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> The ceremony</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Prove the threshold</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Bias the key — the GJKR attack &amp; fix</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">04</span> Challenge</a></li>
+        </ol>
+      </nav>
+
       <section class="card intro" aria-labelledby="intro-h">
         <h2 id="intro-h">What is distributed key generation?</h2>
         <p>
@@ -193,7 +204,7 @@
         </p>
       </section>
 
-      <section class="card" aria-labelledby="ceremony-h">
+      <section id="exhibit-1" class="card" aria-labelledby="ceremony-h">
         <h2 id="ceremony-h">Exhibit 1 · The ceremony</h2>
         <p class="lede">
           Step the protocol round by round. Arm the cheat to watch a bad share get caught by the public complaint
@@ -213,7 +224,7 @@
         </details>
       </section>
 
-      <section class="card" aria-labelledby="threshold-h">
+      <section id="exhibit-2" class="card" aria-labelledby="threshold-h">
         <h2 id="threshold-h">Exhibit 2 · Prove the threshold</h2>
         <p class="lede">
           The ceremony claims any t shares regenerate the key and t−1 reveal nothing. Don't take its word for it —
@@ -222,7 +233,7 @@
         <div id="exhibit-threshold"></div>
       </section>
 
-      <section class="card" aria-labelledby="bias-h">
+      <section id="exhibit-3" class="card" aria-labelledby="bias-h">
         <h2 id="bias-h">Exhibit 3 · Bias the key — the GJKR attack &amp; fix</h2>
         <p class="lede">
           The naive Joint-Feldman/Pedersen-style aggregation modeled here has a subtle flaw: a rushing adversary who
@@ -317,19 +328,41 @@
       </section>
     </main>
 
-    <section id="lecture-reading" class="reading-section" aria-labelledby="lecture-reading-title"></section>
+    <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Exhibit 3: bias and hiding, Challenge: visible subset keys, Challenge: hiding commitments.</strong> Karim Baghery and Hossein Moghaddas, “Fully Secure DKG Protocols for Discrete Logarithm Revisited,” IACR Cryptology ePrint Archive, Report 2026/042, 2026. <a href="https://eprint.iacr.org/2026/042" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Exhibit 3: bias and hiding: The introduction revisits the GJKR bias in robust discrete-log DKG and separates statistically uniform output from more efficient protocol variants. Challenge: visible subset keys: The abstract restates the GJKR result that this exercise measures: in the Pedersen robust DKG, an adversary can bias the distribution of the final public key. Challenge: hiding commitments: The abstract describes the GJKR variant as fully secure and statistically unbiased: its final public key is statistically uniform, which is why no mask does better than chance here.</li>
+      <li><strong>Exhibit 1: synchronous ceremony.</strong> Aniket Kate, Yizhou Huang and Ian Goldberg, “Distributed Key Generation in the Wild,” IACR Cryptology ePrint Archive, Report 2012/377, 2012. <a href="https://eprint.iacr.org/2012/377" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Exhibit 1: synchronous ceremony: The system model and protocol discussion show why an Internet deployment needs agreement and network assumptions absent from this one-tab synchronous ceremony.</li>
+      <li><strong>Security-model boundaries.</strong> Douglas Wikström, “Universally Composable DKG with Linear Number of Exponentiations,” Lecture Notes in Computer Science, 2005, pp. 263–277. <a href="https://doi.org/10.1007/978-3-540-30598-9_19" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-30598-9_19</a>. Security-model boundaries: The construction and proof make the ideal functionality and composition model explicit rather than deriving universal composability from a classroom transcript.</li>
+      <li><strong>Security-model boundaries.</strong> Hanwen Feng, Yuan Lu, Tiancheng Mai and Qiang Tang, “Circular Dragon: Optimal Adaptively Secure Distributed Randomness/Key Generation and Parallel Broadcast,” IACR Cryptology ePrint Archive, Report 2026/2534, 2026. <a href="https://eprint.iacr.org/2026/2534" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Security-model boundaries: The abstract and introduction state a strongly adaptive model with resilience, setup and network conditions beyond this lab’s static adversary.</li>
+      <li><strong>Security-model boundaries.</strong> Linghe Yang, Jian Liu, Jingyi Cui, Guangquan Xu, Zhongshan Li, Lei Zhang, Mingzi Zuo and Kaitai Liang, “Robust and Scalable Lattice-Based Distributed Key Generation for Asynchronous Networks,” IACR Cryptology ePrint Archive, Report 2025/1946, 2025. <a href="https://eprint.iacr.org/2025/1946" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. Security-model boundaries: The asynchronous lattice construction uses a different key family, agreement layer and post-quantum assumption set from this Ristretto lesson. Quantum computers already exist. Fault tolerance controls errors. Q-Day for this lesson would also require the scale and speed to compromise a deployed elliptic-curve system. Post-quantum designs aim to stay secure even then.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vss-gate/">VSS Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">FROST Threshold</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/">Threshold Decrypt</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-reshare-circle/">Reshare Circle</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-gg20-wallet/">GG20 Wallet</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
     <footer class="scripture-footer">
-      <p>
-        Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-vss-gate/">crypto-lab-vss-gate</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">crypto-lab-frost-threshold</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/">crypto-lab-threshold-decrypt</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-reshare-circle/">crypto-lab-reshare-circle</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-gg20-wallet/">crypto-lab-gg20-wallet</a>
-      </p>
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
