@@ -16,10 +16,6 @@ import {
   type BiasChallengeMode,
 } from './bias-prediction.ts'
 
-// Each game builds a real ristretto255 ceremony. On a busy machine the loops over
-// many games need more than Vitest's default five seconds.
-const SLOW = 60_000
-
 const platform = (seed: string, targetNibble: string) => ({
   targetNibble: () => targetNibble,
   rng: seededRng(seed),
@@ -57,7 +53,7 @@ describe('DKG Gate bias-prediction Challenge', () => {
       expect(naive.view.candidate_keys).toEqual(expected.candidateKeys)
       expect(gjkr.view.hiding_commitments).toEqual(expected.hidingCommitments)
     }
-  }, SLOW)
+  })
 
   it('lets visible search win exactly when one authoritative subset key has the target suffix', async () => {
     let wins = 0
@@ -73,7 +69,7 @@ describe('DKG Gate bias-prediction Challenge', () => {
     expect(wins).toBe(independentlyCountedHits)
     expect(wins).toBeGreaterThan(8)
     expect(wins).toBeLessThan(128)
-  }, SLOW)
+  })
 
   it('gives a fixed blind GJKR mask exact one-in-sixteen success over every target', async () => {
     let wins = 0
@@ -86,7 +82,7 @@ describe('DKG Gate bias-prediction Challenge', () => {
       }
     }
     expect(wins).toBe(8)
-  }, SLOW)
+  })
 
   it('accepts only integer masks in range and judges the selected authoritative key', async () => {
     const game = createBiasPredictionGame('naive', platform('strict-mask', 'a'))
@@ -144,7 +140,7 @@ describe('DKG Gate bias-prediction Challenge', () => {
     await twice.oracles.view(null)
     await expect(twice.oracles.view(null)).rejects.toThrow(BIAS_MESSAGES.viewLimit)
     await expect(Promise.resolve().then(() => twice.finish(twice.parseResult(15)))).rejects.toThrow(messages.ended)
-  }, SLOW)
+  })
 
   it('shows the mode, the target, the dealer count and only the selected view', async () => {
     const expected = fixture.scenarios.find((item) => item.seed === 'kit-b')!
@@ -158,7 +154,7 @@ describe('DKG Gate bias-prediction Challenge', () => {
         hiding_commitments: mode === 'gjkr' ? expected.hidingCommitments : [],
       })
     }
-  }, SLOW)
+  })
 
   it('judges every mask by its own key and records the result', async () => {
     const keys = fixture.scenarios.find((item) => item.seed === 'kit-c')!.candidateKeys
@@ -172,7 +168,7 @@ describe('DKG Gate bias-prediction Challenge', () => {
       expect(outcome.detail).toBe(biasDetail(mask, last, target))
       expect(outcome.record).toEqual({ mode: 'gjkr', selected_mask: mask, target_nibble: target, selected_last_nibble: last })
     }
-  }, SLOW)
+  })
 
   it('draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game', async () => {
     const spy = vi.spyOn(crypto, 'getRandomValues')
@@ -194,5 +190,5 @@ describe('DKG Gate bias-prediction Challenge', () => {
     expect(new Set([...first.candidate_keys, ...second.candidate_keys]).size).toBe(32)
     expect(() => createBiasPredictionGame('naive', { ...platform('bad', 'g'), targetNibble: () => 'g' })).toThrow(/invalid target nibble/)
     expect(() => createBiasPredictionGame('naive', { ...platform('bad', 'aa'), targetNibble: () => 'aa' })).toThrow(/invalid target nibble/)
-  }, SLOW)
+  })
 })

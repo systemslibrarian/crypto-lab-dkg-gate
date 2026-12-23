@@ -1,14 +1,14 @@
 {
   "sourceFile": "src/challenge/bias-prediction.ts",
   "sourceSha256": "ff55584c15529db3106edd9c1e381afb034fca311e23a7537342757e187c2516",
-  "baselineHash": "666e3d75a2693e7da9734681799a049f00e60816e2aa1b02836b7fbe9f955b31",
+  "baselineHash": "85475f2910c1b9280aec7dadeea2bb26b6b37cf60a5386cc2338860be678144f",
   "allKilled": true,
   "restoredGreen": true,
   "mutations": [
     {
       "name": "authoritative final-nibble win check inverted",
       "owningTest": "accepts only integer masks in range and judges the selected authoritative key",
-      "mutantHash": "b8f81a789c12943cb89c67d752276e04ed286182bde3dcd35d1b6887b02e2dbe",
+      "mutantHash": "4a2e082ceed0be0fd56269ef08f1cadaa9e766e51ed732c65ed4e68d4eb8e799",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > accepts only integer masks in range and judges the selected authoritative key",
@@ -18,7 +18,7 @@
     {
       "name": "judges the key of mask 0 instead of the returned mask",
       "owningTest": "judges every mask by its own key and records the result",
-      "mutantHash": "cc826540052f1dac58ddfa707210a47c1d9005dd863dbb1199732f64bb0a0370",
+      "mutantHash": "4525eaf1e6bc2b9551f40a85f4981ff2f35f8650d109a1ad0aa3cd67901da93c",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > judges every mask by its own key and records the result",
@@ -28,7 +28,7 @@
     {
       "name": "a fractional mask is accepted",
       "owningTest": "refuses wrong masks with the exact words",
-      "mutantHash": "a033e16d2b23048d3b4dbd547847e732f0731e842da63863b05ea5452e61e8b8",
+      "mutantHash": "2b4155cceb6963a7c3111bbb5160e1465cbe3835c0a741704ce5b76669bd0939",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > refuses wrong masks with the exact words",
@@ -38,7 +38,7 @@
     {
       "name": "mask -1 is accepted",
       "owningTest": "refuses wrong masks with the exact words",
-      "mutantHash": "dcfc0797b6f9a3cd98df351b6a6c6c9f3aa80554d9251f760822317940d22097",
+      "mutantHash": "3729c7c8e7f294678ac32af2b23f73c3f4c2de46134d0c57dae32404ad2ddbcb",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > refuses wrong masks with the exact words",
@@ -48,7 +48,7 @@
     {
       "name": "mask 16 is accepted",
       "owningTest": "refuses wrong masks with the exact words",
-      "mutantHash": "69afa619559ce28bfedcf96321bbe737a68056620963705ded9d9ce21f68458e",
+      "mutantHash": "24e465c2c3bfecd846bc7de9563385be69f5dd6edc464db5afa7311987fe95e2",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > refuses wrong masks with the exact words",
@@ -58,7 +58,7 @@
     {
       "name": "a second view call is allowed",
       "owningTest": "takes only view(None), only once, and ends the game at the first broken rule",
-      "mutantHash": "a11ac6629903b27f0b3d892005f0690eae3580c1116361456d2b254e5a4ceb06",
+      "mutantHash": "3a65f9876f09963b5707c128298447d2128deeda348b2db077acde04c9dd970a",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > takes only view(None), only once, and ends the game at the first broken rule",
@@ -68,7 +68,7 @@
     {
       "name": "view accepts an argument other than None",
       "owningTest": "takes only view(None), only once, and ends the game at the first broken rule",
-      "mutantHash": "37cd91dd5fb1f9a20afe571f4e63a2533661f785c768c024f0c13dc16a724326",
+      "mutantHash": "d0417a5fa0cc446fd7e1eb973577a02245e75f0e3e0934250ea71120136024a1",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > takes only view(None), only once, and ends the game at the first broken rule",
@@ -78,7 +78,7 @@
     {
       "name": "the target nibble takes only eight values",
       "owningTest": "draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
-      "mutantHash": "d283bade43aa57395d2d94df7ffe094e3547469a5a56b08c0bc94c3342593ac2",
+      "mutantHash": "7725c00f9cc0330c16a79589f71330518b62796bff300f65f9f1449ba7168550",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
@@ -88,7 +88,7 @@
     {
       "name": "the target nibble comes from Math.random",
       "owningTest": "draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
-      "mutantHash": "73274cbffc7d8089bfa940de444c0e87cf5018eaf92dbc4b00ed6afe7fda2687",
+      "mutantHash": "1c5c18765fd36e4e08868eaf1a88a5af4d77a67fe03ae676f33995522ec35e0e",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
@@ -98,7 +98,7 @@
     {
       "name": "every page game uses the same scalars",
       "owningTest": "draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
-      "mutantHash": "ffbd8a127dde2f20c91313b09e9e23299e98d650f919f515583b9f41199e8e06",
+      "mutantHash": "e81e944c701ce794f436c6cd0972575972834d733126dc1b73d916354feec3f9",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
@@ -108,7 +108,7 @@
     {
       "name": "the platform target is not checked",
       "owningTest": "draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
-      "mutantHash": "50a0c98d664e41726456d17b12f97d9ddd70e2992818a4afaed810c5fd00ed78",
+      "mutantHash": "310a733c051a3e0bc90e1fc9118d89357bc81e03cdce3c99fe29c732505345ef",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > draws a fresh uniform target with crypto.getRandomValues and fresh scalars in every page game",
@@ -118,7 +118,7 @@
     {
       "name": "the hiding view also shows the candidate keys",
       "owningTest": "shows the mode, the target, the dealer count and only the selected view",
-      "mutantHash": "22c735de0493bdfc1d0da9c6e01d7120c65b31928a90e9099e1dc2e768f0b96a",
+      "mutantHash": "0b81a5079f02ae49ca0baf6d585187fdf376c43bb0f9e3404592a6db9c971f84",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
@@ -128,7 +128,7 @@
     {
       "name": "the commitments go to the wrong view",
       "owningTest": "shows the mode, the target, the dealer count and only the selected view",
-      "mutantHash": "c81dba9c9c542a51b400f62735dea9d265c39532806af0c56058503a2fe11d1d",
+      "mutantHash": "cb271950186326540add3c2befd7c6012416bfd252bb71c5a442e0c58b001efb",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
@@ -138,7 +138,7 @@
     {
       "name": "the view shows a fixed target nibble",
       "owningTest": "shows the mode, the target, the dealer count and only the selected view",
-      "mutantHash": "b9652a2b896f01947dc72fd95b106ade40e25ab4d9821d734c04adf9ce4f65fc",
+      "mutantHash": "b1477e377ccbc85f9a31d84818dbfbbe6ef993bb3d8a0d9593cad66441d17398",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
@@ -148,7 +148,7 @@
     {
       "name": "the view shows the wrong number of corrupted dealers",
       "owningTest": "shows the mode, the target, the dealer count and only the selected view",
-      "mutantHash": "190343ba7f9d96eafb0411d014a49b6a9875230d31060c0ddd389ff34ad6953d",
+      "mutantHash": "9ff2718fee7a9be0d52ba5f283bcdf5575673c9340afed486508ac93684dc4b0",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
@@ -158,7 +158,7 @@
     {
       "name": "the view shows the wrong mode",
       "owningTest": "shows the mode, the target, the dealer count and only the selected view",
-      "mutantHash": "d63ad0da296ee9d8901aaf5ee7fe0bc23afa6e78d313a54353fbf35e1909cd73",
+      "mutantHash": "c108d80a19f28d8c969a9f0d2ff5c8e346782562b9d6a7560f5db7ae61463467",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the mode, the target, the dealer count and only the selected view",
@@ -168,7 +168,7 @@
     {
       "name": "three corrupted dealers instead of four",
       "owningTest": "shows the student the same sentences as the Python kit",
-      "mutantHash": "122014ce19122951bc51010aaad703192e5bf400db378defc70127017b44ad18",
+      "mutantHash": "7c3e87a6b7a19d69cd46e72256368cdfa3ebf6ff95b9a56e97aedd066801499c",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the student the same sentences as the Python kit",
@@ -178,7 +178,7 @@
     {
       "name": "a refusal says something else than the kit",
       "owningTest": "shows the student the same sentences as the Python kit",
-      "mutantHash": "8898d77ea87c8b79fdb1637c2e0f9781e163419852434c5cea0cc4412e7faa3d",
+      "mutantHash": "905ebf78f0fa7f66d8124460e2c1e2baf9ceabcbb6964ffe6df793d8961e14d6",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > shows the student the same sentences as the Python kit",
@@ -188,7 +188,7 @@
     {
       "name": "the result title does not follow the result",
       "owningTest": "judges every mask by its own key and records the result",
-      "mutantHash": "3a4a3bcd149bd78306552ab1d7afb85eeabfe85038c55c811085d9d021cbaa52",
+      "mutantHash": "bbab108f248c181eb064e533152f03ef283430160e572b46061e4cf001fa7abd",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > judges every mask by its own key and records the result",
@@ -198,7 +198,7 @@
     {
       "name": "the result line shows the target as the key digit",
       "owningTest": "judges every mask by its own key and records the result",
-      "mutantHash": "99892171f739bb96fe396f7782b585e08cf0517f116c707cf4c0b5c4b81f9128",
+      "mutantHash": "0181037937f757f5ffd4e8ba54f4035ccae75c679699731d8c38a5e868f29d63",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > judges every mask by its own key and records the result",
@@ -208,7 +208,7 @@
     {
       "name": "the record shows the target as the key digit",
       "owningTest": "judges every mask by its own key and records the result",
-      "mutantHash": "a9ff9915caecd68de0c365cc96b1e68b74857fd8a76b3ac27d5584902e370d3b",
+      "mutantHash": "ca5cf4782ac0dfd757d82e34b706f302f5c75898aa7c8b438498372ccf26de9e",
       "caught": true,
       "failureExcerpt": [
         " FAIL  src/challenge/bias-prediction.test.ts > DKG Gate bias-prediction Challenge > judges every mask by its own key and records the result",

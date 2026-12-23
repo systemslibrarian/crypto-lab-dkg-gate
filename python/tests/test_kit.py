@@ -96,6 +96,17 @@ class Group(unittest.TestCase):
         for pair in VECTORS["uniformBytes"]:
             self.assertEqual(ristretto.from_uniform_bytes(bytes.fromhex(pair["input"])).hex(), pair["output"])
 
+    def test_the_fixture_covers_every_target_for_four_ceremonies(self):
+        self.assertEqual(FIXTURE["group"], "ristretto255")
+        scenarios = FIXTURE["scenarios"]
+        self.assertEqual(len(scenarios), 64)
+        for offset in range(0, len(scenarios), 16):
+            block = scenarios[offset:offset + 16]
+            self.assertEqual({item["targetNibble"] for item in block}, set("0123456789abcdef"))
+            self.assertTrue(all(item["candidateKeys"] == block[0]["candidateKeys"] for item in block))
+            self.assertEqual(len(block[0]["candidateKeys"]), oracle.MASK_LIMIT)
+            self.assertEqual(len(block[0]["hidingCommitments"]), 7)
+
     def test_the_fixture_ceremonies_are_reproduced_from_their_seeds(self):
         # The page made these four ceremonies with @noble/curves; this kit makes them
         # again with its own ristretto255 code and its own copy of the seeded RNG.
@@ -183,15 +194,26 @@ class Programs(unittest.TestCase):
     def test_solution_finds_a_hit_whenever_one_exists_and_the_starter_does_not_search(self):
         self.assertIn("# TODO", STARTER)
         self.assertTrue(STARTER.startswith("def predict(scenario) -> int:"))
+        wins = Counter()
+        hits = 0
         with run_game.Runner(SOLUTION, quiet=True) as solution, run_game.Runner(STARTER, quiet=True) as starter:
-            for seed in ("kit-a", "kit-d"):
-                keys, _ = expected(seed)
-                for target in "0123456789abcdef":
-                    has_hit = any(key.endswith(target) for key in keys)
-                    self.assertEqual(solution.play(game("naive", seed, target)).won, has_hit, (seed, target))
-                    self.assertEqual(starter.play(game("naive", seed, target)).record["selected_mask"], 15)
-                    # Hidden keys: the solution keeps all four dealers, as the starter does.
-                    self.assertEqual(solution.play(game("gjkr", seed, target)).record["selected_mask"], 15)
+            for item in FIXTURE["scenarios"]:
+                seed, target = item["seed"], item["targetNibble"]
+                has_hit = any(key.endswith(target) for key in item["candidateKeys"])
+                hits += has_hit
+                searched = solution.play(game("naive", seed, target))
+                self.assertEqual(searched.won, has_hit, (seed, target))
+                wins["solution", "naive"] += searched.won
+                # Hidden keys: the solution keeps all four dealers, as the starter does in both views.
+                for name, runner, mode in (("solution", solution, "gjkr"), ("starter", starter, "naive"), ("starter", starter, "gjkr")):
+                    outcome = runner.play(game(mode, seed, target))
+                    self.assertEqual(outcome.record["selected_mask"], 15, (name, mode, seed, target))
+                    wins[name, mode] += outcome.won
+        self.assertEqual(wins["solution", "naive"], hits)
+        self.assertGreater(hits, 4)
+        # Over all sixteen targets, a fixed mask wins exactly once in each of the four ceremonies: 4 of 64.
+        for blind in (("solution", "gjkr"), ("starter", "naive"), ("starter", "gjkr")):
+            self.assertEqual(wins[blind], 4, blind)
 
     def test_the_program_gets_only_view(self):
         for body, message in [
