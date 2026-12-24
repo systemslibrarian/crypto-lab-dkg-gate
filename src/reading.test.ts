@@ -19,8 +19,12 @@ const section = page.slice(
 )
 
 describe('Further reading data', () => {
-  it('pins one Crossref DOI and four official ePrint records', () => {
+  it('pins five verified DOIs and four official ePrint records', () => {
     expect(READING_LIST.map((record) => record.doi ?? record.officialSource)).toEqual([
+      '10.1109/sfcs.1987.4',
+      '10.1007/3-540-46416-6_47',
+      '10.1007/3-540-46766-1_9',
+      '10.1007/s00145-006-0347-3',
       'https://eprint.iacr.org/2026/042',
       'https://eprint.iacr.org/2012/377',
       '10.1007/978-3-540-30598-9_19',
@@ -59,7 +63,7 @@ describe('Further reading data', () => {
   })
 
   it('gives each Challenge card its own sentence from the same source and note', () => {
-    const [source] = READING_LIST
+    const source = READING_LIST.find((record) => record.officialSource === 'https://eprint.iacr.org/2026/042')
     for (const id of Object.keys(CARD_NOTES) as (keyof typeof CARD_NOTES)[]) {
       const { label, why } = CARD_NOTES[id]
       expect(source!.note).toContain(`${label}: ${why}`)

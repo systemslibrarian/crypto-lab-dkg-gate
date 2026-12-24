@@ -7,9 +7,10 @@ import {
 import readingList from './reading.json'
 
 /** One record of src/reading.json, the page's Further reading list. That list is written into
- * index.html and README.md by scripts/reading-sync.mjs (npm run reading:write). The five selected
- * primary sources were read from the Master Catalog copies. Registry and official-record metadata
- * was checked on 13 December 2026. */
+ * index.html and README.md by scripts/reading-sync.mjs (npm run reading:write). The five
+ * primary sources dated 13 December 2026 were read from the Master Catalog copies, and their
+ * registry and official-record metadata was checked that day. The four papers dated 24 December
+ * 2026 were checked against OpenAlex (docs/doi-verification.json). */
 export interface ReadingRecord {
   readonly label: string
   readonly citation: string

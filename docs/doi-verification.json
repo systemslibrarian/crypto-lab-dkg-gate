@@ -1,6 +1,6 @@
 {
-  "checkedUtc": "2026-12-13",
-  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citation and the 13 December 2026 check already recorded in this repository; no new lookup was made. The other four entries are IACR Cryptology ePrint Archive reports, cited by their official archive pages without a DOI.",
+  "checkedUtc": "2026-12-24",
+  "scope": "One bibliographic record per DOI in src/reading.json, taken from the citation and the 13 December 2026 check already recorded in this repository; no new lookup was made. The other four entries are IACR Cryptology ePrint Archive reports, cited by their official archive pages without a DOI. Records whose metadataSource is an OpenAlex address were added on 24 December 2026 from that OpenAlex lookup (title and first author). OpenAlex dates the two Pedersen papers 2007 and the Journal of Cryptology paper 2006, when they appeared online; their years here are those of the printed volumes, as in the Master Catalog.",
   "records": [
     {
       "doi": "10.1007/978-3-540-30598-9_19",
@@ -15,6 +15,61 @@
       "citation": "Douglas Wikström, “Universally Composable DKG with Linear Number of Exponentiations,” Lecture Notes in Computer Science, 2005, pp. 263–277.",
       "metadataSource": "Crossref, as recorded in this repository on 13 December 2026",
       "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1109/sfcs.1987.4",
+      "title": "A practical scheme for non-interactive verifiable secret sharing",
+      "authors": [
+        "Paul Feldman"
+      ],
+      "year": 1987,
+      "venue": "28th Annual Symposium on Foundations of Computer Science (SFCS 1987)",
+      "catalogId": "CL18417",
+      "citation": "Paul Feldman, “A practical scheme for non-interactive verifiable secret sharing,” 28th Annual Symposium on Foundations of Computer Science (SFCS 1987), 1987, pp. 427–438.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sfcs.1987.4"
+    },
+    {
+      "doi": "10.1007/3-540-46416-6_47",
+      "title": "A Threshold Cryptosystem without a Trusted Party",
+      "authors": [
+        "Torben Pryds Pedersen"
+      ],
+      "year": 1991,
+      "venue": "Advances in Cryptology — EUROCRYPT ’91 (Lecture Notes in Computer Science)",
+      "catalogId": "CL19773",
+      "citation": "Torben Pryds Pedersen, “A Threshold Cryptosystem without a Trusted Party,” Advances in Cryptology — EUROCRYPT ’91, Lecture Notes in Computer Science, 1991, pp. 522–526.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46416-6_47"
+    },
+    {
+      "doi": "10.1007/3-540-46766-1_9",
+      "title": "Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing",
+      "authors": [
+        "Torben Pryds Pedersen"
+      ],
+      "year": 1992,
+      "venue": "Advances in Cryptology — CRYPTO ’91 (Lecture Notes in Computer Science)",
+      "catalogId": "CL10115",
+      "citation": "Torben Pryds Pedersen, “Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing,” Advances in Cryptology — CRYPTO ’91, Lecture Notes in Computer Science, 1992, pp. 129–140.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46766-1_9"
+    },
+    {
+      "doi": "10.1007/s00145-006-0347-3",
+      "title": "Secure Distributed Key Generation for Discrete-Log Based Cryptosystems",
+      "authors": [
+        "Rosario Gennaro",
+        "Stanisław Jarecki",
+        "Hugo Krawczyk",
+        "Tal Rabin"
+      ],
+      "year": 2007,
+      "venue": "Journal of Cryptology",
+      "catalogId": "CL16453",
+      "citation": "Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk and Tal Rabin, “Secure Distributed Key Generation for Discrete-Log Based Cryptosystems,” Journal of Cryptology, vol. 20, no. 1, 2007, pp. 51–83.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-006-0347-3"
     }
   ]
 }

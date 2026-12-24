@@ -1,6 +1,10 @@
 import { expect, test } from '@playwright/test'
 
 const LINKS = [
+  ['doi:10.1109/sfcs.1987.4', 'https://doi.org/10.1109/sfcs.1987.4'],
+  ['doi:10.1007/3-540-46416-6_47', 'https://doi.org/10.1007/3-540-46416-6_47'],
+  ['doi:10.1007/3-540-46766-1_9', 'https://doi.org/10.1007/3-540-46766-1_9'],
+  ['doi:10.1007/s00145-006-0347-3', 'https://doi.org/10.1007/s00145-006-0347-3'],
   ['Official source (no DOI)', 'https://eprint.iacr.org/2026/042'],
   ['Official source (no DOI)', 'https://eprint.iacr.org/2012/377'],
   ['doi:10.1007/978-3-540-30598-9_19', 'https://doi.org/10.1007/978-3-540-30598-9_19'],

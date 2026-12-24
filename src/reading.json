@@ -1,5 +1,37 @@
 [
   {
+    "label": "Exhibit 1: synchronous ceremony",
+    "citation": "Paul Feldman, “A practical scheme for non-interactive verifiable secret sharing,” 28th Annual Symposium on Foundations of Computer Science (SFCS 1987), 1987, pp. 427–438.",
+    "doi": "10.1109/sfcs.1987.4",
+    "catalogId": "CL18417",
+    "checkedUtc": "2026-12-24",
+    "note": "Exhibit 1: synchronous ceremony: Presents an efficient non-interactive verifiable secret sharing protocol, the Feldman VSS that every dealer runs in Exhibit 1 and that the complaint round checks shares against."
+  },
+  {
+    "label": "Exhibit 1: synchronous ceremony",
+    "citation": "Torben Pryds Pedersen, “A Threshold Cryptosystem without a Trusted Party,” Advances in Cryptology — EUROCRYPT ’91, Lecture Notes in Computer Science, 1991, pp. 522–526.",
+    "doi": "10.1007/3-540-46416-6_47",
+    "catalogId": "CL19773",
+    "checkedUtc": "2026-12-24",
+    "note": "Exhibit 1: synchronous ceremony: Proposes a threshold cryptosystem that needs no trusted party to set up its key, the Pedersen DKG that Exhibit 1 runs in simplified Joint-Feldman form."
+  },
+  {
+    "label": "Exhibit 3: bias and hiding",
+    "citation": "Torben Pryds Pedersen, “Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing,” Advances in Cryptology — CRYPTO ’91, Lecture Notes in Computer Science, 1992, pp. 129–140.",
+    "doi": "10.1007/3-540-46766-1_9",
+    "catalogId": "CL10115",
+    "checkedUtc": "2026-12-24",
+    "note": "Exhibit 3: bias and hiding: Gives a non-interactive verifiable secret sharing scheme with information-theoretic secrecy, the source of the hiding Pedersen commitments behind Exhibit 3’s fix and the Challenge’s hiding view."
+  },
+  {
+    "label": "Exhibit 3: bias and hiding",
+    "citation": "Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk and Tal Rabin, “Secure Distributed Key Generation for Discrete-Log Based Cryptosystems,” Journal of Cryptology, vol. 20, no. 1, 2007, pp. 51–83.",
+    "doi": "10.1007/s00145-006-0347-3",
+    "catalogId": "CL16453",
+    "checkedUtc": "2026-12-24",
+    "note": "Exhibit 3: bias and hiding: Shows that a rushing adversary can bias the key of Pedersen’s Joint-Feldman DKG and fixes it with a commit-then-reveal protocol on hiding Pedersen commitments, the attack and fix of Exhibit 3 and the Challenge."
+  },
+  {
     "label": "Exhibit 3: bias and hiding, Challenge: visible subset keys, Challenge: hiding commitments",
     "citation": "Karim Baghery and Hossein Moghaddas, “Fully Secure DKG Protocols for Discrete Logarithm Revisited,” IACR Cryptology ePrint Archive, Report 2026/042, 2026.",
     "doi": null,
