@@ -50,7 +50,7 @@ export function mountBias(root: HTMLElement): void {
         { class: 'note' },
         r.mode === 'naive'
           ? 'Every A₀ is on the broadcast channel in the clear. The adversary controls the last dealers and reads everything first — a rushing adversary.'
-          : 'Only hiding commitments C₀ = a₀·G + b₀·H are public. Since nobody knows log_G(H), each C₀ is consistent with every possible A₀ — there is nothing to aim with.',
+          : 'Only hiding commitments C₀ = a₀·G + b₀·H are public. The blinding value b₀ is uniform and secret, so each C₀ is equally consistent with every possible A₀ — there is nothing to aim with. (That nobody knows log_G(H) is what makes C₀ binding: it stops a dealer from opening it two ways later.)',
       ),
       scrollRegion('Adversary’s view of round 1', list),
     )

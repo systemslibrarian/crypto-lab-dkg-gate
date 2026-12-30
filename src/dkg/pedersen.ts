@@ -5,8 +5,9 @@
  * the dealer's key contribution before the qualified set is settled, which is
  * exactly the leak the rushing adversary in bias.ts exploits. Pedersen commits
  * to the same polynomial f with a masking polynomial g: C_j = a_j·G + b_j·H.
- * Because nobody knows log_G(H), C_j is statistically hiding — it reveals
- * nothing about a_j — while the two-scalar share (f(i), g(i)) is still
+ * Because b_j is uniform and secret, C_j is perfectly hiding — it reveals
+ * nothing about a_j, whoever looks — and because nobody knows log_G(H), it is
+ * computationally binding. The two-scalar share (f(i), g(i)) is still
  * publicly checkable. GJKR runs complaints and fixes QUAL against these hiding
  * commitments, and only afterwards reveals the Feldman A_j to extract the key.
  */

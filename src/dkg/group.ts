@@ -22,9 +22,10 @@ export const defaultRng: Rng = (len) => randomBytes(len)
 
 /**
  * Second generator for Pedersen commitments, derived by hashing a fixed label
- * to the group (RFC 9380 one-way map). Nobody knows log_G(H) — that unknown
- * discrete log is exactly what makes a Pedersen commitment hiding, and hiding
- * is exactly what the GJKR fix needs. See pedersen.ts.
+ * to the group (RFC 9380 one-way map). Nobody knows log_G(H): that unknown
+ * discrete log is what makes a Pedersen commitment binding. Hiding comes from
+ * the uniform blinding scalar, and hiding is what the GJKR fix needs. See
+ * pedersen.ts.
  */
 export const H: GroupElement = ristretto255_hasher.hashToCurve(
   utf8ToBytes('crypto-lab-dkg-gate:v1:pedersen-generator-h'),
